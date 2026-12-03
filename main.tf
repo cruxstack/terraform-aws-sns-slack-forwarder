@@ -6,7 +6,7 @@ locals {
   ssm_param_namespace = "/component/aws-sns-slack-forwarder/${module.this.name}"
 
   aws_account_id  = data.aws_caller_identity.current.account_id
-  aws_region_name = data.aws_region.current.id
+  aws_region_name = data.aws_region.current.region
   aws_partition   = data.aws_partition.current.partition
 
   # Lambda environment variables

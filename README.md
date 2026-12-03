@@ -316,7 +316,7 @@ lambda_config = {
 | Name      | Version |
 |-----------|---------|
 | terraform | >= 1.3  |
-| aws       | >= 5.0  |
+| aws       | >= 6.0  |
 
 ## IAM Permissions
 
