@@ -43,25 +43,21 @@ variable "enabled" {
 variable "default_slack_channel" {
   type        = string
   description = "Slack channel ID for fallback when no route matches"
-  example     = "C1111111111"
 }
 
 variable "security_critical_channel" {
   type        = string
   description = "Slack channel ID for security critical alerts"
-  example     = "C1234567890"
 }
 
 variable "infrastructure_channel" {
   type        = string
   description = "Slack channel ID for infrastructure alerts"
-  example     = "C0987654321"
 }
 
 variable "application_channel" {
   type        = string
   description = "Slack channel ID for application alerts"
-  example     = "C1111222222"
 }
 
 variable "debug_enabled" {

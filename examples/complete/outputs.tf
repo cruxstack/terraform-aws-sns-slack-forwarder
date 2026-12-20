@@ -67,7 +67,7 @@ output "aws_region" {
 
 output "ssm_parameter_slack_token_name" {
   description = "Name of SSM parameter containing Slack token"
-  value       = "/component/aws-sns-slack-forwarder/${module.sns_slack_forwarder.lambda_function_name}/tokens/slack"
+  value       = module.sns_slack_forwarder.ssm_parameter_slack_token_name
 }
 
 output "next_steps" {
@@ -75,7 +75,7 @@ output "next_steps" {
   value       = <<-EOT
     1. Update the Slack token in AWS SSM Parameter Store:
        aws ssm put-parameter \
-         --name "${"/component/aws-sns-slack-forwarder/${module.sns_slack_forwarder.lambda_function_name}/tokens/slack"}" \
+         --name "${module.sns_slack_forwarder.ssm_parameter_slack_token_name}" \
          --value "xoxb-YOUR-SLACK-BOT-TOKEN" \
          --type SecureString \
          --overwrite \
