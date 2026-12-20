@@ -90,7 +90,7 @@ The module implements the following architecture:
 ### Configuration Files
 - **.gitignore** - Standard Terraform and IDE ignores
 - **.editorconfig** - Consistent editor settings (2-space indentation)
-- **LICENSE** - MIT License
+- **LICENSE** - Apache License 2.0
 
 ## Design Decisions
 
@@ -211,7 +211,7 @@ Module can be extended by:
 ✅ Proper directory naming: `terraform-aws-sns-slack-forwarder`
 ✅ Standard file structure: versions.tf, main.tf, variables.tf, outputs.tf
 ✅ Comprehensive README with examples and tables
-✅ LICENSE file (MIT)
+✅ LICENSE file (Apache-2.0)
 ✅ examples/ directory with complete, working example
 ✅ Proper variable descriptions and types
 ✅ Organized outputs with descriptions
