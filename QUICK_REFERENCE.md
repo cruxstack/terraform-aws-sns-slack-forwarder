@@ -81,7 +81,7 @@ terraform-aws-sns-slack-forwarder/
 ├── QUICKSTART.md            # Quick start
 ├── PROJECT.md               # Architecture
 ├── CONTRIBUTING.md          # Contributing
-├── LICENSE                  # MIT
+├── LICENSE                  # Apache-2.0
 ├── .gitignore               # Git ignore
 ├── .editorconfig            # Editor config
 ├── examples/complete/       # Example

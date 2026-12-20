@@ -407,7 +407,7 @@ aws ssm put-parameter \
 
 ## License
 
-MIT Licensed. See [LICENSE](LICENSE) for full details.
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## References
 
