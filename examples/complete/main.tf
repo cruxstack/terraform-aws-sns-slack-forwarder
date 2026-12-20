@@ -61,7 +61,7 @@ module "sns_slack_forwarder" {
       sns_topic_arn_pattern   = ".*application.*"
       message_subject_pattern = "ERROR|EXCEPTION|PANIC"
       slack_channel_id        = var.application_channel
-      priority                = 2
+      priority                = 3
       enabled                 = true
     }
 
@@ -69,7 +69,7 @@ module "sns_slack_forwarder" {
     general_alerts = {
       sns_topic_arn_pattern = ".*"
       slack_channel_id      = var.default_slack_channel
-      priority              = 3
+      priority              = 4
       enabled               = true
     }
   }
