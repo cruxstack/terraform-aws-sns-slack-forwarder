@@ -4,10 +4,11 @@
 
 # ============================================================ build stage ===
 
-FROM golang:1.25-alpine AS build
+FROM golang:1.27-alpine AS build
 
 ARG BOT_VERSION=latest
 ARG BOT_REPO=https://github.com/cruxstack/aws-sns-slack-forwarder-go.git
+ARG GOARCH=amd64
 
 RUN apk add --no-cache git make zip
 
@@ -20,8 +21,11 @@ RUN git clone --depth 1 \
     ls -la
 
 
-# Build the Lambda package (example: Go-based approach)
-RUN make build
+RUN GOOS=linux GOARCH=${GOARCH} CGO_ENABLED=0 go build \
+    -tags lambda.norpc \
+    -ldflags="-s -w" \
+    -o dist/bootstrap \
+    ./cmd/lambda
 
 # ========================================================= package stage ===
 
