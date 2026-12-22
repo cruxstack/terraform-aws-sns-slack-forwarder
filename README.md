@@ -17,7 +17,7 @@ channels, routed by topic and subject, through a Lambda function.
 
 ```hcl
 module "sns_slack_forwarder" {
-  source = "github.com/cruxstack/terraform-aws-sns-slack-forwarder?ref=v0.x.x"
+  source = "github.com/cruxstack/terraform-aws-sns-slack-forwarder?ref=v1.x.x"
 
   name                  = "alerts"
   default_slack_channel = "C0123456789"
@@ -28,8 +28,10 @@ module "sns_slack_forwarder" {
 }
 ```
 
-The machine running Terraform needs Docker, which builds the
-[forwarder](https://github.com/cruxstack/aws-sns-slack-forwarder-go). After the
+The machine running Terraform needs a BuildKit endpoint, such as Docker Desktop,
+OrbStack or `BUILDKIT_HOST`, which builds the
+[forwarder](https://github.com/cruxstack/aws-sns-slack-forwarder-go) for the
+function's `lambda_config.architecture` (`x86_64` or `arm64`). After the
 first apply, put a Slack bot token in the SSM parameter named by the
 `ssm_parameter_slack_token_name` output; see [Slack app](#slack-app).
 
